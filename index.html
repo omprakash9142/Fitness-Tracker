@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack - Fitness Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="brand">💪 FitTrack</div>
+        <p>Your fitness journey starts today!</p>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <div>
+                <h1>Fitness Dashboard</h1>
+                <p>Track your daily activities and achieve your goals.</p>
+            </div>
+            <div class="date-box">
+                <span>📅 Today</span>
+                <strong id="currentDate"></strong>
+            </div>
+        </section>
+
+        <section class="stats">
+            <article class="stat-card">
+                <div class="stat-icon">👟</div>
+                <h3>Steps</h3>
+                <p><span id="totalSteps">0</span> <small>steps</small></p>
+                <div class="progress">
+                    <div id="stepsProgress" class="progress-fill"></div>
+                </div>
+                <small>Goal: 10,000 steps</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon">🔥</div>
+                <h3>Calories Burned</h3>
+                <p><span id="totalCalories">0</span> <small>kcal</small></p>
+                <div class="progress">
+                    <div id="caloriesProgress" class="progress-fill"></div>
+                </div>
+                <small>Goal: 500 kcal</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon">⏱️</div>
+                <h3>Active Minutes</h3>
+                <p><span id="totalMinutes">0</span> <small>min</small></p>
+                <div class="progress">
+                    <div id="minutesProgress" class="progress-fill"></div>
+                </div>
+                <small>Goal: 60 minutes</small>
+            </article>
+        </section>
+
+        <section class="panel">
+            <h2>➕ Add Daily Activity</h2>
+            <p class="subtitle">Record your workout or physical activity.</p>
+
+            <form id="activityForm">
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="activityType">Activity Type</label>
+                        <select id="activityType" required>
+                            <option value="">Select activity</option>
+                            <option value="Walking">Walking</option>
+                            <option value="Running">Running</option>
+                            <option value="Cycling">Cycling</option>
+                            <option value="Gym Workout">Gym Workout</option>
+                            <option value="Yoga">Yoga</option>
+                            <option value="Swimming">Swimming</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="duration">Duration (minutes)</label>
+                        <input type="number" id="duration"
+                               min="1" max="1440"
+                               placeholder="e.g. 30" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="steps">Steps</label>
+                        <input type="number" id="steps"
+                               min="0" max="100000"
+                               value="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="calories">Calories Burned (kcal)</label>
+                        <input type="number" id="calories"
+                               min="0" max="10000"
+                               placeholder="e.g. 150" required>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="primary-btn" id="submitBtn">
+                    Add Activity
+                </button>
+
+                <button type="button" class="cancel-btn"
+                        id="cancelEditBtn" hidden>
+                    Cancel Edit
+                </button>
+
+                <p id="formMessage" class="message" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <h2>📋 Activity History</h2>
+                    <p class="subtitle">Your recorded fitness activities.</p>
+                </div>
+
+                <button type="button" id="clearAllBtn" class="delete-all-btn">
+                    Clear All
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Activity</th>
+                            <th>Duration</th>
+                            <th>Steps</th>
+                            <th>Calories</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="activityList"></tbody>
+                </table>
+            </div>
+
+            <p id="emptyMessage" class="empty-message">
+                No activities recorded yet. Add your first activity!
+            </p>
+        </section>
+
+        <section class="panel goal-panel">
+            <h2>🎯 Daily Fitness Goals</h2>
+            <p class="subtitle">
+                Your progress updates when you add or delete activities.
+            </p>
+
+            <div class="goal-row">
+                <span>Steps Goal</span>
+                <strong id="stepsGoalText">0 / 10,000</strong>
+            </div>
+
+            <div class="goal-row">
+                <span>Calories Goal</span>
+                <strong id="caloriesGoalText">0 / 500 kcal</strong>
+            </div>
+
+            <div class="goal-row">
+                <span>Active Minutes Goal</span>
+                <strong id="minutesGoalText">0 / 60 min</strong>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>FitTrack © 2026 | Built with HTML, CSS & JavaScript</p>
+        <p class="disclaimer">
+            Activity totals are estimates based on the values you enter.
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
